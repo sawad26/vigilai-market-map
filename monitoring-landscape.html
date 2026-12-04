@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Healthcare AI Monitoring Landscape</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: a chain of five building blocks on top, VAMOS status band, a layers × building-blocks grid, then a filterable ledger of 36 initiatives plus context items */
+:root {
+  --bg: #F6F4F0; --surface: #FFFFFF; --ink: #14273A; --muted: #5E6875; --line: #DCD7CE;
+  --accent: #C2531B; --accent-ink: #A9481A; --accent-soft: #F7E3D8; --band: #14273A; --band-ink: #F6F4F0; --band-muted: #C9D6E3; --band-accent: #F2894C; --band-line: #3D5D7C;
+  --display: Georgia, 'Times New Roman', serif;
+  --body: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+  --mono: Arial, 'Helvetica Neue', Helvetica, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0E1922; --surface: #152634; --ink: #ECE5D9; --muted: #A2AFBA; --line: #2B4053;
+  --accent: #F2894C; --accent-ink: #F2894C; --accent-soft: #3B2A21; --band: #1C3346; --band-ink: #F4EEE4; --band-muted: #B9C6D1; --band-accent: #F2894C; --band-line: #3F576C; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0E1922; --surface: #152634; --ink: #ECE5D9; --muted: #A2AFBA; --line: #2B4053;
+  --accent: #F2894C; --accent-ink: #F2894C; --accent-soft: #3B2A21; --band: #1C3346; --band-ink: #F4EEE4; --band-muted: #B9C6D1; --band-accent: #F2894C; --band-line: #3F576C; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 15px/1.5 var(--body); font-variant-numeric: tabular-nums; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 40px 56px; display: flex; flex-direction: column; gap: 40px; }
+.eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--accent-ink); margin: 0 0 12px; }
+h1 { font: 600 clamp(28px, 4vw, 42px)/1.12 var(--display); margin: 0; text-wrap: balance; max-width: 30ch; }
+.dek a { color: var(--accent-ink); }
+.disc { font-size: 13px; color: var(--muted); margin: 10px 0 0; }
+.scrollhint { display: none; font-size: 12px; color: var(--muted); margin: 12px 0 -12px; }
+@media (max-width: 860px) { .scrollhint { display: block; } }
+.dek { font-size: 17px; color: var(--muted); max-width: 62ch; margin: 16px 0 0; }
+h2 { font: 600 24px/1.2 var(--display); margin: 0 0 6px; text-wrap: balance; }
+.sub { color: var(--muted); margin: 0; max-width: 70ch; }
+
+/* chain */
+.chain { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 10px; row-gap: 0; margin-top: 20px; }
+.step { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 16px; display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 6px; align-content: start; position: relative; min-width: 0; }
+.step .note:empty { visibility: hidden; }
+.step.goal { display: flex; flex-direction: column; gap: 6px; }
+.step .k { font: 500 12px var(--mono); color: var(--muted); }
+.step h3 { font: 600 16px/1.25 var(--body); margin: 0; }
+.step p { margin: 0; font-size: 13.5px; color: var(--muted); }
+.step .big { font: 600 44px/1 var(--display); color: var(--ink); margin-top: auto; padding-top: 10px; border-top: 1px dashed var(--line); }
+.step.gap .big { color: var(--accent); }
+.step .split { font: 500 12px var(--mono); color: var(--muted); }
+details.more { margin-top: 12px; font-size: 13.5px; color: var(--muted); }
+details.more summary { cursor: pointer; color: var(--accent-ink); font-weight: 500; }
+details.more[open] summary { margin-bottom: 10px; }
+details.more p { margin: 0; max-width: 80ch; }
+.step.gap { border: 2px solid var(--accent); }
+.step.goal { background: var(--band); border-color: var(--band); }
+.step.goal h3 { color: var(--band-ink); } .step.goal p, .step.goal .k { color: var(--band-muted); }
+.tag { align-self: flex-start; font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent-ink); }
+.step.goal .tag { background: transparent; color: var(--band-accent); padding: 0; }
+.out { margin: 2px 0 0; padding-left: 16px; display: flex; flex-direction: column; gap: 3px; font-size: 13.5px; color: var(--band-muted); }
+.defs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; }
+.defs div { background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px 14px; min-width: 0; }
+.defs dt { font-weight: 600; font-size: 13.5px; margin-bottom: 4px; }
+.defs dd { margin: 0; font-size: 13px; color: var(--muted); }
+.defs dd a { color: var(--accent-ink); }
+.defs dd i { display: block; margin-top: 6px; color: var(--ink); font-style: normal; }
+.defs.now { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 16px; }
+@media (max-width: 860px) { .defs, .defs.now { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .defs, .defs.now { grid-template-columns: 1fr; } }
+.step .note { font-size: 12.5px; color: var(--accent-ink); margin: 0; }
+/* layers grid */
+.lgrid-wrap { overflow-x: auto; margin-top: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.lgrid { width: 100%; min-width: 720px; border-collapse: collapse; font-size: 13px; }
+.lgrid th, .lgrid td { padding: 12px 14px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.lgrid thead th { border-top: 0; font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lgrid tbody th { font-weight: 600; width: 26%; }
+.lgrid tbody th span { display: block; font-weight: 400; font-size: 12px; color: var(--muted); margin-top: 2px; }
+.lgrid td b { font: 500 13px var(--mono); display: block; }
+.lgrid td span { color: var(--muted); font-size: 12.5px; }
+.lgrid td.none { background: var(--accent-soft); color: var(--accent-ink); }
+.lgrid td.none span { color: var(--accent-ink); }
+.kgrid tbody th { width: 30%; }
+.kgrid tr.vendor th, .kgrid tr.vendor td { background: var(--bg); color: var(--muted); border-top: 1px dashed var(--line); }
+.lnote { font-size: 13px; color: var(--muted); margin: 10px 0 0; max-width: 80ch; }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 18px; color: var(--muted); font-size: 14px; background: var(--bg); line-height: 1; padding: 1px 0; }
+
+
+/* controls */
+.controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.tabs button { font: 500 13px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; cursor: pointer; }
+.tabs button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tabs button:focus-visible, .row:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tabs .n { font-family: var(--mono); font-size: 11px; opacity: .7; margin-left: 4px; }
+input[type="search"] { font: 14px var(--body); color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; width: 240px; max-width: 100%; }
+.legend { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+
+/* context + plan */
+.ctxbox { border-top: 1px dashed var(--line); padding-top: 12px; }
+.ctxbox h3 { font: 600 15px var(--display); margin: 0 0 4px; }
+.ctxl { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; font-size: 13.5px; }
+.ctxl span { color: var(--muted); }
+.ctxl a { color: var(--accent-ink); }
+
+/* ledger */
+.ledger { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.head, .row { display: grid; grid-template-columns: minmax(0, 2.6fr) repeat(4, 84px) 92px; gap: 8px; align-items: center; padding: 10px 16px; }
+.head { font-size: 11.5px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
+.head span:not(:first-child), .row .mk { text-align: center; }
+.seghead { padding: 14px 16px 6px; font: 600 15px var(--display); border-top: 1px solid var(--line); color: var(--ink); }
+.seghead:first-of-type { border-top: 0; }
+.row { border-top: 1px solid var(--line); cursor: pointer; }
+.seghead + .row { border-top: 0; }
+.subhead { padding: 10px 16px 4px; font: 500 11px var(--body); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); border-top: 1px dashed var(--line); }
+.subhead + .row { border-top: 0; }
+.row:hover { background: var(--accent-soft); }
+.row .nm { font-weight: 600; min-width: 0; }
+.row .meta { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
+.row .meta .ty { color: var(--ink); font-weight: 600; }
+.st { justify-self: center; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 3px; border: 1px solid var(--line); color: var(--muted); }
+.st.shown { color: var(--ink); border-color: var(--ink); }
+.st.planned { border-style: dashed; }
+.stw { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 0; }
+.sq { font-size: 11px; line-height: 1.25; color: var(--muted); text-align: center; }
+.row.ours { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+.row.ours .meta b { color: var(--accent-ink); font-weight: 600; }
+.detail { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); padding-top: 4px; max-width: 80ch; }
+.detail a { color: var(--accent-ink); }
+.why { list-style: none; margin: 10px 0 8px; padding: 0; display: grid; gap: 6px; }
+.why li { display: grid; grid-template-columns: 16px 128px minmax(0, 1fr); gap: 8px; align-items: start; }
+.why li svg { margin-top: 2px; }
+.why b { font-weight: 600; color: var(--ink); font-size: 13px; }
+.why b span { display: block; font-weight: 400; font-size: 11.5px; color: var(--muted); }
+@media (max-width: 420px) { .why li { grid-template-columns: 16px minmax(0, 1fr); } .why li > span:last-child { grid-column: 2; } }
+.mk svg { display: inline-block; vertical-align: middle; }
+.mlab { display: none; }
+.empty { padding: 24px 16px; color: var(--muted); }
+footer { font-size: 13.5px; color: var(--muted); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid var(--line); padding-top: 24px; }
+footer h3 { font: 600 13px var(--body); color: var(--ink); margin: 0 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+footer p { margin: 0 0 8px; }
+
+@media (max-width: 860px) {
+  .chain { grid-template-columns: 1fr; }
+  .step { margin-bottom: 14px; }
+  .step:not(:last-child)::after { content: "↓"; right: auto; left: 20px; top: auto; bottom: -13px; }
+  footer { grid-template-columns: 1fr; }
+  .head { display: none; }
+  .row { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .row .nm { grid-column: 1 / -1; }
+  .row .mk { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .mlab { display: block; font-size: 11px; color: var(--muted); }
+  .stw { grid-column: 1 / -1; align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <p class="eyebrow">VAMOS Collaborative · Draft for member discussion · December 2026</p>
+    <h1>Of 36 AI monitoring initiatives we reviewed, one compares deployed AI across institutions, and only for imaging</h1>
+    <p class="dek">Most initiatives we reviewed help health systems decide how to monitor AI, and that work matters. They are not all the same kind of thing: some are rules that say monitoring must happen, some are frameworks for how to do it, a few are standards that fix what to measure, and some are programs actually running it. What is missing is shared ground: only 2 of 36 define measures every site calculates the same way, and only ACR’s Assess-AI compares live results across institutions, for imaging. For predictive EHR models, generative AI and agents, we found no one doing this yet.</p>
+    <p class="disc">Prepared by VigilAI as a starting point for discussion. Our methods, and how to check our work, are at the foot of the page.</p>
+  </header>
+
+  <section aria-labelledby="chain-h">
+    <h2 id="chain-h">What the field has built, and where it thins out</h2>
+    <p class="sub">Each building block is filled by a different kind of work. Frameworks supply the method. Standards should supply shared measures. Monitoring software, run inside health system programs, does the monitoring. Networks and registries make comparison possible. Rules and accreditation sit above all four: they say monitoring must happen, not how. Below: of the 36 we scored, how many contribute to each block, at least in part; the next section shows which kind of initiative actually fills each one.</p>
+    <div class="chain" id="chain"></div>
+    <details class="more"><summary>What comes closest to comparison today</summary><p>OHDSI runs multi-site validation studies on a shared data model. A 2023 study of one vendor’s sepsis model across nine BJC HealthCare hospitals found its accuracy varied with each hospital’s patients (<a href="https://pubmed.ncbi.nlm.nih.gov/37010858/" target="_blank" rel="noopener">Lyons et al., JAMA Internal Medicine</a>), a one-time study rather than routine comparison. FDA’s Sentinel system shows how drug safety is watched across sites with data kept at home, a model algorithmovigilance can follow. Monitoring software is how programs run these measures. Vendor tools are reviewed separately, so this map compares initiatives anyone can adopt; in a separate review of 28, one compares live performance across sites, in a <a href="https://www.leedsth.nhs.uk/news/proactive-ai-monitoring-in-radiology-newtons-tree/" target="_blank" rel="noopener">UK pilot</a>.</p></details>
+  </section>
+
+
+  <section aria-labelledby="kinds-h">
+    <h2 id="kinds-h">Five kinds of initiative, and what each contributes</h2>
+    <p class="sub">The 36 are not all the same kind of thing. Read across a row to see what each kind supplies; read down a column to see who fills each building block.</p>
+    <p class="scrollhint">Scroll sideways to see every column →</p>
+    <div class="lgrid-wrap"><table class="lgrid kgrid" id="kgrid"></table></div>
+    <p class="lnote" id="kinsight"></p>
+  </section>
+
+  <section aria-labelledby="now-h">
+    <h2 id="now-h">Why this matters now</h2>
+    <p class="sub">Health systems are being asked to carry more of the duty to monitor, without a shared yardstick to meet it.</p>
+    <dl class="defs now">
+      <div><dt>The duty is moving to health systems</dt><dd>HTI-5 drops the model information EHR vendors must supply (from 28 Dec 2026), and FDA’s <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software" target="_blank" rel="noopener">2026 decision-support guidance</a> narrows what FDA reviews.</dd></div>
+      <div><dt>Accreditors now ask</dt><dd>The <a href="https://digitalassets.jointcommission.org/api/public/content/7bd26620a3e54c0ead2138afa37fc167?v=5f349b78" target="_blank" rel="noopener">Joint Commission</a> (June 2026) and URAC ask which metrics a health system monitors, and rightly leave the choice to each system.</dd></div>
+      <div><dt>Regulation is on its way</dt><dd>EU duties for organizations using high-risk AI start in Dec 2027; FDA is still consulting on real-world performance.</dd></div>
+      <div><dt>Generative AI is moving faster than its measures</dt><dd>Of the published programs reviewed, only UCSF and Stanford monitor generative AI, each at its own site, and we found none yet for agents.</dd></div>
+    </dl>
+  </section>
+
+
+  <section aria-labelledby="map-h" style="display:flex;flex-direction:column;gap:16px;">
+    <div>
+      <h2 id="map-h">The map</h2>
+      <p class="sub">A map of contributions, not a ranking: each one does important work for its own purpose. Select a row to see why it scored as it did, and its source.</p>
+    </div>
+    <div class="controls">
+      <div class="tabs" id="tabs" role="group" aria-label="Filter by group"></div>
+      <div class="tabs" id="types" role="group" aria-label="Filter by AI type"></div>
+      <input type="search" id="q" placeholder="Search by name" aria-label="Search by name">
+    </div>
+    <div class="legend" aria-label="Legend">
+      <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="6" fill="var(--accent)"/></svg>Contributes</span>
+      <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--accent)" stroke-width="1.5"/><path d="M7 1.5 A5.5 5.5 0 0 1 7 12.5 Z" fill="var(--accent)"/></svg>Partly</span>
+      <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-opacity=".6"/><circle cx="7" cy="7" r="1.8" fill="var(--muted)"/></svg>Named only</span>
+      <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="none" stroke="var(--line)" stroke-width="1.5"/></svg>Not its focus</span>
+      <span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5.5" fill="var(--accent)" fill-opacity=".3" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="2 2"/></svg>Planned</span>
+    </div>
+    <details class="more"><summary>What the columns and symbols mean</summary>
+    <dl class="defs" aria-label="What the columns mean">
+      <div><dt>Method</dt><dd>A defined way to watch AI after go-live: why, which signals, and how to respond.<i>Mostly frameworks and programs.</i></dd></div>
+      <div><dt>Shared measures</dt><dd>Definitions every site calculates the same way. Full: one calculation runs at several sites. Partly: calculations published. Dot: metric families named only.<i>Should come from standards, but today mostly from a registry and a research network. Reporting checklists for studies (TRIPOD, CONSORT) are standards for writing up studies, not live monitoring.</i></dd></div>
+      <div><dt>Monitoring</dt><dd>Measures running on live models, with results reaching an owner who acts.<i>Run by programs, using monitoring software; rules and accreditation check that it happens.</i></dd></div>
+      <div><dt>Comparison</dt><dd>The same models’ results lined up across sites. Full: live, routinely. Partly: in studies. Dot: announced.<i>Networks and registries.</i></dd></div>
+      <div><dt>Status</dt><dd>Shown: in use. Specified: published, not yet in use. Planned: announced. Dashed cells are planned.</dd></div>
+    </dl>
+    <p class="lnote">Each row is also tagged with its kind: Rule or accreditation (says monitoring must happen), Framework (how to approach it), Standard (what to measure or report, the same way everywhere), Program (running it at a site), or Network or registry (lining sites up).</p></details>
+    <div class="ledger" id="ledger"></div>
+    <div class="ctxbox"><h3>Context: shapes the duty, not scored</h3><p class="sub">These shape who must monitor, or how studies are reported, but don’t address monitoring after go-live, so we haven’t scored them.</p><ul class="ctxl" id="ctx"></ul></div>
+  </section>
+
+  <section aria-labelledby="layers-h">
+    <h2 id="layers-h">By ecosystem layer</h2>
+    <p class="sub">Drawing on David Dorr’s VAMOS landscape analysis. Each layer covers method and monitoring somewhere; live comparison appears once, and no one yet standardizes the monitoring data needed to compare.</p>
+    <details class="more"><summary>Show the layer grid</summary>
+    <p class="scrollhint">Scroll sideways to see every column →</p>
+    <div class="lgrid-wrap"><table class="lgrid" id="lgrid"></table></div>
+    <p class="lnote">● contributes · ◐ partly. Interoperability (HL7, NLM vocabularies, OMOP) is described, not scored; HL7 is part of the Collaborative.</p>
+    </details>
+  </section>
+
+
+  <footer>
+    <div><h3>How this was built</h3><p>VigilAI prepared this. VigilAI licenses the VAMOS framework and is building monitoring software to run it. The shared measures would be set by the Collaborative’s members, not by VigilAI. We have tried to hold every initiative to the same rules. We drew on public sources and the member survey, November to December 2026. One reviewer scored each item with AI research assistance and checked every score against an opened source. Scores reflect design; status reflects evidence.</p></div>
+    <div><h3>What is included</h3><p>Initiatives from a neutral body that anyone can adopt without buying a product; vendor tools (monitoring software) are not included. ACR Assess-AI is a professional-society registry with a registration fee. We also reviewed published work from Mass General Brigham, Mount Sinai, Kaiser Permanente, Mayo Clinic, NYU Langone, Michigan Medicine and Providence; what is public so far is responsible-use principles or reports on a single tool. Evidence as of December 2026.</p></div>
+    <div><h3>Check our work</h3><p>This is a draft for discussion, and we expect to have some things wrong. We will invite each organization to confirm its row and ask two member volunteers to rescore a sample before it goes further. Please tell VigilAI what we have missed.</p></div>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"n": "CHAI", "seg": "guidance", "scope": "US-HC", "tier": "Standard", "bind": "Voluntary", "m": 2, "s": 2, "o": 1, "c": 1, "st": "specified", "sq": "comparison planned", "pl": ["c"], "note": "Use-case testing and evaluation frameworks define concrete shared post-deployment metrics; registry sharing of local monitoring metrics announced but not launched; the registry holds model cards and CHAI runs no monitoring.", "u": "https://registry.chai.org/applied-model-card"}, {"n": "Joint Commission responsible AI certification", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Accreditation", "m": 2, "s": 1, "o": 2, "c": 0, "st": "shown", "note": "Certification tracers check local monitoring (metrics, owners, cadence, subgroup checks, revalidation triggers); Hackensack Meridian certified; metrics set locally; only blinded patient safety organization event sharing.", "u": "https://digitalassets.jointcommission.org/api/public/content/dcfcf4f1a0cc45cdb526b3cb034c68c2", "ai": ["predictive", "generative"]}, {"n": "URAC Health Care AI Accreditation", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Accreditation", "m": 2, "s": 1, "o": 2, "c": 0, "st": "shown", "note": "Performance monitoring is a core accreditation area with first accreditations Aug 2026; detailed standards not public; nothing cross-site.", "u": "https://www.urac.org/blog/urac-launches-nations-first-health-care-ai-accreditation/", "sq": "standards not public"}, {"n": "NCQA AI standards (draft)", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Accreditation", "m": 2, "s": 1, "o": 2, "c": 0, "st": "planned", "note": "Draft AI 4 requires monitoring against predefined local metrics, revalidation and root-cause action; health-plan scope; unscored until 2028.", "u": "https://wpcdn.ncqa.org/www-prod/AI-Standards-in-Health-Plan-Accreditation-and-Updates-to-Health-Plan-Ratings-Public-Comment-Spotlight-Slides.pdf"}, {"n": "DiMe AI implementation playbook", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 3, "s": 1, "o": 1, "c": 0, "st": "specified", "note": "Full algorithmovigilance monitoring stack (input, performance, equity, impact) with named steward and pause/recalibrate/retire; guidance only; toolkit not confirmed released.", "u": "https://dimesociety.org/operationalizing-ai-governance-in-healthcare/", "ai": ["predictive", "generative"]}, {"n": "TRAIN", "seg": "programs", "scope": "US-HC", "tier": "Network or registry", "bind": "Voluntary", "m": 1, "s": 1, "o": 1, "c": 1, "st": "planned", "note": "Announced outcome and bias tools, a member oversight tool and a federated national AI outcomes registry; no metrics published and no 2025-26 operating evidence. Convened in 2024 with Microsoft as technology partner.", "u": "https://news.microsoft.com/source/2024/03/11/new-consortium-of-healthcare-leaders-announces-formation-of-trustworthy-responsible-ai-network-train-making-safe-and-fair-ai-accessible-to-every-healthcare-organization/"}, {"n": "Health AI Partnership", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 2, "s": 0, "o": 1, "c": 0, "st": "specified", "note": "Decision points 7-8 structure monitoring and update/decommission; no metrics; runs technical assistance and a practice network, not monitoring.", "u": "https://healthaipartnership.org/"}, {"n": "NAM Code of Conduct", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 1, "s": 0, "o": 1, "c": 0, "st": "specified", "note": "'Monitor performance' is one of six commitments, without metrics or mechanism.", "u": "https://www.nationalacademies.org/news/2025/05/ai-code-of-conduct-for-health-and-medicine-presented-in-new-nam-special-publication/"}, {"n": "AMA AI toolkit", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 1, "s": 0, "o": 1, "c": 0, "st": "specified", "note": "Step 7 says establish oversight and monitoring; no metrics, cadence or owner.", "u": "https://ama-assn.org/practice-management/digital-health/8-steps-position-your-health-system-ai-success"}, {"n": "AMIA AI principles", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 2, "s": 1, "o": 1, "c": 0, "st": "specified", "note": "Advocates an algorithmovigilance learning loop naming who monitors, drift detection, accuracy/equity audits and updates; advocacy only.", "u": "https://brand.amia.org/asset/985cafbe-143f-4be2-9a62-e3129bedbc6b/AMIA-AI-HITL-Proposed-Policies-FINAL.pdf"}, {"n": "Duke ABCDS", "seg": "programs", "scope": "US-HC", "tier": "Program", "bind": "Voluntary", "m": 2, "s": 1, "o": 3, "c": 0, "st": "shown", "note": "Operated gate model with production monitoring checkpoints for built and bought tools; principle-level evaluation domains; metrics not public; single site.", "u": "https://healthaigovernance.duke.edu/abcds-oversight"}, {"n": "Stanford Health Care monitoring framework", "seg": "programs", "scope": "US-HC", "tier": "Program", "bind": "Voluntary", "m": 3, "s": 1, "o": 3, "c": 0, "st": "shown", "note": "Integrity/performance/impact monitoring plans with metrics, cadence, owner and follow-up, in active use for predictive and generative AI; single institution.", "u": "https://arxiv.org/abs/2512.09048", "ai": ["predictive", "generative"]}, {"n": "VA Trustworthy AI", "seg": "programs", "scope": "US-HC", "tier": "Program", "bind": "Binding", "m": 2, "s": 0, "o": 2, "c": 0, "st": "specified", "note": "VA states high-impact AI is continuously monitored and non-compliant uses discontinued; no public metrics; Inspector General found no standardized risk process.", "u": "https://department.va.gov/ai/ai-use-case-inventory/"}, {"n": "Peterson Health Technology Institute", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 1, "s": 1, "o": 1, "c": 0, "st": "shown", "note": "Independent assessments of AI categories on outcomes and ROI; recommends real-world monitoring without a method.", "u": "https://www.phti.org/announcement/new-phti-report-provides-roadmap-to-scale-high-value-ai-in-healthcare/"}, {"n": "OHDSI", "seg": "programs", "scope": "US-HC", "tier": "Network or registry", "bind": "Voluntary", "m": 0, "s": 3, "o": 1, "c": 2, "st": "shown", "note": "Operated multi-site external validation on OMOP with shared measure code; research validation, not live monitoring.", "u": "https://doi.org/10.1186/s12874-020-00991-3", "ai": ["predictive"]}, {"n": "Bridge2AI", "seg": "programs", "scope": "US-HC", "tier": "Network or registry", "bind": "Voluntary", "m": 0, "s": 0, "o": 0, "c": 1, "st": "shown", "note": "AI-ready research datasets; Stage 2 safety network has no monitoring workstream.", "u": "https://commonfund.nih.gov/bridge2ai/news/nih-common-fund-bridge2ai-program-advances-next-stage", "ctx": true}, {"n": "TRIPOD+AI", "seg": "global", "scope": "BEYOND", "tier": "Standard", "bind": "Voluntary", "m": 0, "s": 2, "o": 0, "c": 1, "st": "shown", "note": "Standardized reporting of development and validation studies (incl. external validation); does not cover live monitoring.", "u": "https://resources.equator-network.org/reporting-guidelines/tripod-statement/", "ctx": true}, {"n": "DECIDE-AI", "seg": "global", "scope": "BEYOND", "tier": "Standard", "bind": "Voluntary", "m": 1, "s": 1, "o": 1, "c": 0, "st": "shown", "note": "Reporting standard for early live clinical evaluation (human factors, safety signals); stops before routine monitoring.", "u": "https://www.nature.com/articles/s41591-022-01772-9"}, {"n": "CONSORT-AI and SPIRIT-AI", "seg": "global", "scope": "BEYOND", "tier": "Standard", "bind": "Voluntary", "m": 0, "s": 1, "o": 0, "c": 0, "st": "shown", "note": "Trial reporting items (overrides, errors, version plan); nothing on post-trial monitoring.", "u": "https://www.nature.com/articles/s41591-020-1034-x", "ctx": true}, {"n": "FUTURE-AI", "seg": "global", "scope": "EU-HC", "tier": "Framework", "bind": "Voluntary", "m": 2, "s": 1, "o": 1, "c": 1, "st": "specified", "note": "Consensus guideline specifying continuous QC, periodic drift/bias audits with metric families and assigned auditors; not enforced.", "u": "https://doi.org/10.1136/bmj-2024-081554"}, {"n": "MI-CLAIM", "seg": "guidance", "scope": "US-HC", "tier": "Standard", "bind": "Voluntary", "m": 0, "s": 1, "o": 0, "c": 0, "st": "shown", "note": "Minimum-information checklist for modeling studies; nothing on monitoring.", "u": "https://arxiv.org/abs/2403.02558", "ctx": true}, {"n": "EU AI Act and MDR", "seg": "global", "scope": "EU-HC", "tier": "Rule or accreditation", "bind": "Binding", "m": 2, "s": 0, "o": 2, "c": 1, "st": "planned", "sq": "duties written into law", "note": "Art 72 provider PMM and Art 26 deployer duties (monitor, report, suspend) with authority oversight; no metrics; high-risk duties apply only from Dec 2027/Aug 2028, as amended by the 2026 Digital Omnibus on AI (MDR PMS live now).", "u": "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689"}, {"n": "UK MHRA surveillance and AI Airlock", "seg": "global", "scope": "BEYOND", "tier": "Rule or accreditation", "bind": "Binding", "m": 2, "s": 0, "o": 2, "c": 0, "st": "shown", "note": "Binding device PMS since Jun 2025 with trend and incident reporting; Airlock testing AI-specific monitoring; no AI metrics yet.", "u": "https://medregs.blog.gov.uk/2026/06/09/advancing-ai-regulation-in-healthcare-insights-from-ai-airlock-phase-2/", "ai": ["predictive", "imaging", "generative"]}, {"n": "CMS rules on AI in Medicare coverage", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Binding", "m": 2, "s": 2, "o": 2, "c": 1, "st": "shown", "note": "CMS itself monitors WISeR AI vendors on accuracy, timeliness and quality and has issued a corrective action; payer prior-auth only.", "u": "https://www.cms.gov/priorities/innovation/innovation-models/wiser", "ai": ["predictive"]}, {"n": "NIST AI RMF", "seg": "guidance", "scope": "US-IND", "tier": "Framework", "bind": "Voluntary", "m": 2, "s": 1, "o": 1, "c": 0, "st": "specified", "note": "MEASURE/MANAGE specify ongoing monitoring of validity, bias and drift plus incident response and decommissioning; voluntary, no fixed metrics. Includes the Generative AI Profile (NIST AI 600-1, 2024).", "u": "https://www.nist.gov/itl/ai-risk-management-framework", "ai": ["predictive", "generative"]}, {"n": "NICE Evidence Standards Framework", "seg": "global", "scope": "BEYOND", "tier": "Standard", "bind": "Voluntary", "m": 2, "s": 1, "o": 2, "c": 0, "st": "specified", "note": "Requires agreed post-deployment reporting (performance decline incl. subgroups, retraining, recipients, timelines) checked by evaluators; actual reporting unverified.", "u": "https://www.nice.org.uk/corporate/ecd7"}, {"n": "OCR Section 1557 rule", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Binding", "m": 1, "s": 0, "o": 1, "c": 0, "st": "specified", "note": "Binding duty to identify and mitigate discrimination risk in decision-support tools; no metrics, cadence or visible enforcement.", "u": "https://www.ecfr.gov/current/title-45/subtitle-A/subchapter-A/part-92/subpart-C/section-92.210"}, {"n": "Health Canada ML device guidance", "seg": "global", "scope": "BEYOND", "tier": "Rule or accreditation", "bind": "Binding", "m": 2, "s": 1, "o": 2, "c": 0, "st": "specified", "note": "Expects post-market performance plans covering degradation and data shift with SGBA+ subgroups; license terms can force reporting.", "u": "https://www.canada.ca/en/health-canada/services/drugs-health-products/medical-devices/application-information/guidance-documents/pre-market-guidance-machine-learning-enabled-medical-devices.html", "ai": ["predictive", "imaging"]}, {"n": "US state health AI laws", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Binding", "m": 1, "s": 0, "o": 1, "c": 0, "st": "specified", "note": "Mostly disclosure and human-review mandates; only CA SB 1120 periodic review and UT testing policies touch monitoring.", "u": "https://www.ncsl.org/financial-services/artificial-intelligence-legislation-database"}, {"n": "ISO/IEC 42001", "seg": "guidance", "scope": "US-IND", "tier": "Rule or accreditation", "bind": "Accreditation", "m": 2, "s": 0, "o": 2, "c": 0, "st": "shown", "note": "Certifiable management system requiring monitoring, audit and corrective action, checked in surveillance audits; metrics left to organization; health uptake vendor-side.", "u": "https://www.iso.org/standard/42001"}, {"n": "FDA change control plan guidance", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Binding", "m": 1, "s": 1, "o": 1, "c": 0, "st": "shown", "note": "Authorized change protocols with acceptance criteria and update procedures; real-world monitoring only 'as applicable'; manufacturer-facing.", "u": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/marketing-submission-recommendations-predetermined-change-control-plan-artificial-intelligence", "ai": ["predictive", "imaging"]}, {"n": "FDA AI device lifecycle guidance (draft)", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Voluntary", "m": 2, "s": 1, "o": 2, "c": 0, "st": "planned", "note": "Draft proposes performance monitoring plans (drift, subgroups) possibly as special controls FDA would check; not finalized.", "u": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/artificial-intelligence-enabled-device-software-functions-lifecycle-management-and-marketing", "ai": ["predictive", "imaging"]}, {"n": "FDA real-world performance work", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation (proposed)", "bind": "Voluntary", "m": 1, "s": 1, "o": 1, "c": 1, "st": "planned", "note": "Consultations propose drift metrics, re-benchmarking, sampled clinician review and triggers; nothing binding or operating.", "u": "https://www.fda.gov/medical-devices/digital-health-center-excellence/request-public-comment-measuring-and-evaluating-artificial-intelligence-enabled-medical-device", "ai": ["predictive", "imaging", "generative"]}, {"n": "HHS AI Strategy", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Binding", "m": 1, "s": 0, "o": 2, "c": 0, "st": "specified", "note": "Commits HHS to continuous monitoring and inventory of its own AI under OMB policy; external RFI silent on monitoring.", "u": "https://www.hhs.gov/sites/default/files/hhs-artificial-intelligence-strategy.pdf"}, {"n": "WHO AI guidance", "seg": "global", "scope": "BEYOND", "tier": "Framework", "bind": "Voluntary", "m": 1, "s": 0, "o": 1, "c": 0, "st": "specified", "note": "Recommends post-release auditing and third-party assessment; principles only.", "u": "https://www.who.int/publications/i/item/9789240029200"}, {"n": "Good Machine Learning Practice (IMDRF)", "seg": "global", "scope": "BEYOND", "tier": "Framework", "bind": "Voluntary", "m": 1, "s": 0, "o": 1, "c": 0, "st": "specified", "note": "Principle 10 says deployed models are monitored; no metrics or owner.", "u": "https://www.fda.gov/medical-devices/artificial-intelligence-enabled-medical-devices/good-machine-learning-practice-medical-device-development-guiding-principles"}, {"n": "ONC HTI-1 (as amended by HTI-5)", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Binding", "m": 0, "s": 1, "o": 0, "c": 0, "st": "specified", "note": "HTI-1 asks EHR developers to supply source attributes for decision-support tools, including risk management; HTI-5 removes them from 28 Dec 2026. Shapes what vendors disclose, not monitoring.", "u": "https://www.federalregister.gov/documents/2026/10/28/2026-21943/health-data-technology-and-interoperability-onc-deregulatory-actions-to-unleash-prosperity", "ctx": true}, {"n": "FDA clinical decision support guidance", "seg": "rules", "scope": "US-HC", "tier": "Rule or accreditation", "bind": "Voluntary", "m": 0, "s": 0, "o": 0, "c": 0, "st": "specified", "note": "Narrows FDA scope; no monitoring content, shifts monitoring onto deployers.", "u": "https://www.fda.gov/regulatory-information/search-fda-guidance-documents/clinical-decision-support-software", "ctx": true}, {"n": "Executive Order 14365", "seg": "rules", "scope": "US-IND", "tier": "Rule or accreditation", "bind": "Binding", "m": 0, "s": 0, "o": 0, "c": 0, "st": "specified", "note": "No monitoring content; pressures states against AI rules.", "u": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/", "ctx": true}, {"n": "UCSF IMPACC", "seg": "programs", "scope": "US-HC", "tier": "Program", "bind": "Voluntary", "m": 3, "s": 2, "o": 3, "c": 0, "st": "shown", "note": "UCSF Health's AI monitoring program: a published consensus (Delphi) method for setting measures, consensus measures for AI scribes, and clinician-edit monitoring run on 268,379 encounters with control charts, escalating to an AI oversight committee; generative AI focus; single site; measures shared on request.", "u": "https://docit.ucsf.edu/impacc-landing-page", "ai": ["generative"]}, {"n": "ACR Assess-AI", "seg": "programs", "scope": "US-HC", "tier": "Network or registry", "bind": "Voluntary", "m": 2, "s": 3, "o": 3, "c": 3, "st": "shown", "note": "The American College of Radiology's national registry for monitoring imaging AI in clinical use (part of its National Radiology Data Registry). Sites send AI outputs and report text; labels are extracted from reports by large language models; agreement is calculated centrally and benchmarked against national results and similar facilities. 24 facilities in 2025; six detection uses such as brain bleed and pulmonary embolism; imaging only; benchmarks not yet risk-adjusted. Its companion ARCH-AI recognition program asks sites for a governance group, an AI inventory, monitoring and participation in Assess-AI. The registry's 2026 description paper is co-authored by Mass General Brigham's Keith Dreyer and Bernardo Bizzo.", "u": "https://www.acr.org/Data-Science-and-Informatics/AI-in-Your-Practice/Performance-Monitoring", "ai": ["imaging"]}, {"n": "IHI AI monitoring guidance", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 2, "s": 1, "o": 1, "c": 0, "st": "specified", "note": "Institute for Healthcare Improvement guidance from its Leadership Alliance AI Accelerator (Mar 2026) and Lucian Leape Institute report (2024): monitor statistical performance, patient outcomes and user adoption, scale intensity to risk, name owners, set a cadence and re-evaluation thresholds. Guidance only; no shared measures.", "u": "https://www.ihi.org/library/blog/ai-monitoring-model-metrics-patient-outcomes"}, {"n": "FAIR-AI framework", "seg": "guidance", "scope": "US-HC", "tier": "Framework", "bind": "Voluntary", "m": 2, "s": 1, "o": 1, "c": 0, "st": "specified", "note": "Framework from the FAIR-AI Consortium (Advocate Health, Atrium Health, Wake Forest), published in npj Digital Medicine (Aug 2025), with structures, criteria and templates for evaluating AI before go-live and monitoring it after; written for other health systems to adopt. Use beyond its authors not verified.", "u": "https://doi.org/10.1038/s41746-025-01900-y"}, {"n": "TRIPOD-LLM", "seg": "global", "scope": "BEYOND", "tier": "Standard", "bind": "Voluntary", "m": 0, "s": 0, "o": 0, "c": 0, "st": "shown", "ctx": true, "note": "Reporting guideline for studies using large language models (Nature Medicine, Jan 2025), extending TRIPOD+AI. Covers how studies are reported, not monitoring after go-live. No reporting guideline yet exists for post-deployment monitoring studies.", "u": "https://doi.org/10.1038/s41591-024-03425-5"}];
+const OURS = {"n": "VAMOS Collaborative Framework", "seg": "programs", "scope": "US-HC", "tier": "Program", "bind": "Voluntary", "m": 3, "s": 1, "o": 2, "c": 1, "st": "shown", "sq": "at one site; comparison planned", "pl": ["c"], "note": "The Collaborative's own framework, scored by the same rules and not counted in the totals. Built and proven at Vanderbilt, in research use on models used in clinical care; shared measures across members and comparison across institutions are planned.", "u": "https://academic.oup.com/jamiaopen/article/8/5/ooaf136/8301234", "ai": ["predictive"]};
+const SCORED = DATA.filter(d => !d.ctx), CONTEXT = DATA.filter(d => d.ctx);
+const TYPES = [['all', 'All AI types'], ['predictive', 'Predictive'], ['imaging', 'Imaging'], ['generative', 'Generative'], ['agentic', 'Agentic']];
+const SEG = [
+  ['guidance', 'Frameworks and guidance'],
+  ['programs', 'Health system programs, registries and research networks'],
+  ['rules', 'Accreditation and regulation (US)'],
+  ['global', 'Outside the US']
+];
+const LAYER = {"FDA change control plan guidance": "L1", "FDA AI device lifecycle guidance (draft)": "L1", "FDA real-world performance work": "L1", "FDA clinical decision support guidance": "L1", "ONC HTI-1 (as amended by HTI-5)": "L1", "CMS rules on AI in Medicare coverage": "L1", "OCR Section 1557 rule": "L1", "US state health AI laws": "L1", "HHS AI Strategy": "L1", "Executive Order 14365": "L1", "EU AI Act and MDR": "L1", "UK MHRA surveillance and AI Airlock": "L1", "Health Canada ML device guidance": "L1", "Joint Commission responsible AI certification": "L2", "URAC Health Care AI Accreditation": "L2", "NCQA AI standards (draft)": "L2", "CHAI": "L2", "Health AI Partnership": "L2", "NAM Code of Conduct": "L2", "AMA AI toolkit": "L2", "DiMe AI implementation playbook": "L2", "Peterson Health Technology Institute": "L2", "AMIA AI principles": "L3", "NIST AI RMF": "L3", "ISO/IEC 42001": "L3", "TRIPOD+AI": "L3", "DECIDE-AI": "L3", "CONSORT-AI and SPIRIT-AI": "L3", "FUTURE-AI": "L3", "MI-CLAIM": "L3", "NICE Evidence Standards Framework": "L3", "WHO AI guidance": "L3", "Good Machine Learning Practice (IMDRF)": "L3", "Stanford Health Care monitoring framework": "L4", "Duke ABCDS": "L4", "UCSF IMPACC": "L4", "ACR Assess-AI": "L4", "IHI AI monitoring guidance": "L2", "FAIR-AI framework": "L2", "VAMOS Collaborative Framework": "L4", "VA Trustworthy AI": "L4", "TRAIN": "L4", "OHDSI": "L4", "Bridge2AI": "L4"};
+const LAYERS = [
+  ['L1', 'Regulatory floor', 'FDA, ONC, CMS, OCR, states; EU, UK, Canada'],
+  ['L2', 'Governance and accreditation', 'Joint Commission, URAC, NCQA, CHAI, HAIP, IHI, NAM, AMA, DiMe, PHTI, FAIR-AI'],
+  ['L3', 'Evaluation science', 'AMIA, NIST, ISO, reporting standards, NICE, WHO, IMDRF'],
+  ['L4', 'Operational execution', 'Health system programs, registries and research networks']
+];
+const SHORT = { 'EU AI Act and MDR': 'EU AI Act', 'UK MHRA surveillance and AI Airlock': 'MHRA', 'CMS rules on AI in Medicare coverage': 'CMS', 'Health Canada ML device guidance': 'Health Canada', 'FDA change control plan guidance': 'FDA PCCP', 'FDA AI device lifecycle guidance (draft)': 'FDA lifecycle', 'FDA real-world performance work': 'FDA RWP', 'DiMe AI implementation playbook': 'DiMe', 'Joint Commission responsible AI certification': 'Joint Commission', 'URAC Health Care AI Accreditation': 'URAC', 'NCQA AI standards (draft)': 'NCQA', 'AMIA AI principles': 'AMIA', 'NIST AI RMF': 'NIST', 'NICE Evidence Standards Framework': 'NICE', 'ISO/IEC 42001': 'ISO 42001', 'Stanford Health Care monitoring framework': 'Stanford', 'Duke ABCDS': 'Duke', 'VA Trustworthy AI': 'VA', 'Health AI Partnership': 'HAIP', 'UCSF IMPACC': 'UCSF', 'ACR Assess-AI': 'ACR', 'IHI AI monitoring guidance': 'IHI', 'FAIR-AI framework': 'FAIR-AI', 'Peterson Health Technology Institute': 'PHTI' };
+const WHY = {"IHI AI monitoring guidance": {"m": "Covers why and what to monitor (performance, outcomes, adoption), risk-scaled intensity, owners and re-evaluation thresholds; guidance depth.", "s": "No shared measure definitions.", "o": "Recommends owners and a defined cadence; nothing operated by IHI.", "c": "No cross-site comparison."}, "FAIR-AI framework": {"m": "Prescriptive structures, criteria and templates for pre-implementation evaluation and post-deployment monitoring.", "s": "No shared measure definitions.", "o": "Written for adoption by other systems; use in practice not verified.", "c": "No cross-site comparison."}, "VAMOS Collaborative Framework": {"m": "Algorithmovigilance, peer-reviewed (JAMA Network Open, 2021; JAMIA Open, 2025): why to monitor, what to watch, how to respond.", "s": "Measure families (performance, process, outcomes, fairness, drift) in use at Vanderbilt and published; one calculation set shared across members is still to be agreed.", "o": "Running at Vanderbilt in research use on clinical models; owner alerts are specified in the published design.", "c": "The Collaborative's purpose: planned, not yet shown."}, "ACR Assess-AI": {"m": "Defines what to watch (inputs, software versions, agreement, subgroups) and supports local root-cause review; how to respond is left to each site.", "s": "Agreement with report-derived labels is calculated centrally, the same way for every site; imaging detection uses only.", "o": "Running since late 2024; 24 facilities in 2025, with dashboards for each site's oversight team.", "c": "Benchmarks each site against national results and similar facilities (region, type, trauma level, urban or rural); labels are model-derived and not yet risk-adjusted."}, "CHAI": {"m": "Use-case frameworks list post-deployment checks; cadence and responsible party mostly left blank.", "s": "Use-case frameworks define concrete post-deployment metrics: PPV, false alarms, drift, subgroup error rates, outcomes.", "o": "CHAI runs no live monitoring; its registry holds static model cards.", "c": "Sharing of monitoring metrics through the registry announced but not launched; the registry holds model cards, not measured performance."}, "Joint Commission responsible AI certification": {"m": "Requires risk-based monitoring with named owners, cadence, subgroup checks and revalidation triggers.", "s": "Asks which performance and safety metrics are tracked, but each organization defines its own.", "o": "Reviewers trace live monitoring evidence on at least two tools; one certified organization publicly known.", "c": "Blinded safety-event reporting through patient safety organizations; this is not performance comparison, and none is required. Patient safety organization reporting is still the only legally protected channel for sharing AI safety events across sites today."}, "URAC Health Care AI Accreditation": {"m": "Performance monitoring is one of three core accreditation areas; detailed standards text not public.", "s": "Expects consistent performance across demographic groups; metrics and cadence not published.", "o": "Accreditation operating, with three organizations accredited in Aug 2026; local monitoring details unverified.", "c": "No cross-site comparison in the material reviewed."}, "NCQA AI standards (draft)": {"m": "Draft requires monitoring against predefined metrics, revalidation after changes, and root-cause action.", "s": "Requires predefined measurable metrics, but each health plan sets its own.", "o": "Requires per-use-case monitoring at a policy-set frequency; draft, and unscored until 2028.", "c": "Health-plan accreditation with no cross-plan comparison."}, "DiMe AI implementation playbook": {"m": "Defines a four-layer monitoring stack, a named model steward, and pause, recalibrate or retire steps.", "s": "Lists metric families, incl. equity stratification and hallucination rate; not written as common calculations.", "o": "Guidance and templates; toolkit not confirmed released, nothing run.", "c": "No cross-site comparison."}, "TRAIN": {"m": "Announced outcome and bias tools without a described monitoring method.", "s": "Planned outcome and subgroup bias tools for members; no metric definitions published.", "o": "Member oversight tool announced; no 2025-26 evidence that it is operating.", "c": "Federated national AI outcomes registry planned; no registry launch found."}, "Health AI Partnership": {"m": "Decision points 7-8 cover monitoring, auditing, and update or decommission; no metrics or cadence.", "s": "Monitoring steps named without metric definitions in the material reviewed.", "o": "Runs technical assistance and a practice network, not live monitoring.", "c": "A practice network links sites, but no performance comparison."}, "NAM Code of Conduct": {"m": "'monitor performance' is one of six commitments, without a method.", "s": "No metrics in the material reviewed.", "o": "No monitoring mechanism or certification.", "c": "A code of conduct; no cross-site comparison."}, "AMA AI toolkit": {"m": "Step 7 says establish oversight and monitoring, without cadence or owner.", "s": "No metrics given.", "o": "Toolkit offers a model policy and intake form; nothing run.", "c": "Toolkit for a single organization; no comparison."}, "AMIA AI principles": {"m": "Describes a learning loop: who monitors, drift detection, accuracy and equity audits, updates.", "s": "Names drift, accuracy and equity audits as what to measure; no metric definitions.", "o": "Advocacy and policy positions; nothing run.", "c": "Policy advocacy; no comparison."}, "Duke ABCDS": {"m": "Gate model with production monitoring checkpoints for built and bought tools; cadence not public.", "s": "Principle-level evaluation domains (value, safety, fairness, usability); metrics not public.", "o": "Running internal program covering in-house and procured patient-care tools at Duke Health.", "c": "Single site; no cross-institution comparison."}, "Stanford Health Care monitoring framework": {"m": "Integrity, performance and impact plans, each with metrics, review frequency, owner and follow-up.", "s": "Metrics defined per deployed system for local use; not published as shared definitions.", "o": "In active use at Stanford Health Care for predictive and generative AI.", "c": "Single institution; no cross-site comparison."}, "VA Trustworthy AI": {"m": "High-impact AI needs an impact assessment and risk plan before deployment; monitoring method not public.", "s": "No public metrics.", "o": "VA states high-impact AI is continuously monitored and some uses retired; Inspector General found gaps.", "c": "No cross-site comparison evidenced."}, "Peterson Health Technology Institute": {"m": "Recommends monitoring ongoing performance and outcomes, without a method.", "s": "Assesses AI categories against outcome and ROI measures; not post-go-live definitions.", "o": "Calls for real-world monitoring; runs assessments, not monitoring.", "c": "Evidence synthesis across sites, not live comparison."}, "OHDSI": {"m": "Research network for validation studies, not a live-monitoring method.", "s": "Common data model (OMOP) and shared analysis code let sites compute measures identically.", "o": "Re-validation machinery could support periodic checks; not live monitoring.", "c": "Multi-site external validation run on shared code across databases; research studies, not live results."}, "Bridge2AI": {"m": "Produces AI-ready research datasets.", "s": "No monitoring measures.", "o": "Stage 2 safety network has no monitoring workstream.", "c": "Shared research datasets; no comparison of live models."}, "TRIPOD+AI": {"m": "Reporting standard for development and validation studies.", "s": "27-item checklist standardizes how validation studies report performance; not live measures.", "o": "Does not cover live use.", "c": "Covers reporting of external validation, not live cross-site comparison."}, "DECIDE-AI": {"m": "Covers early live evaluation and stops before routine monitoring.", "s": "Standardizes reporting of early live evaluation, incl. human factors and safety signals.", "o": "Early small-scale live use; no routine monitoring.", "c": "Single-study reporting; no cross-site comparison."}, "CONSORT-AI and SPIRIT-AI": {"m": "Reporting standard for clinical trials.", "s": "Trial reporting items on errors, overrides and version plans.", "o": "Nothing on post-trial live use.", "c": "No cross-site comparison."}, "FUTURE-AI": {"m": "Specifies continuous quality control, annual or twice-yearly drift and bias audits, assigned auditors; guidance only.", "s": "Names metric families (accuracy, consistency, fairness, data security); no common calculations.", "o": "A consensus guideline with no operating program.", "c": "Encourages multi-center validation; no live comparison."}, "MI-CLAIM": {"m": "Minimum-information checklist for modeling studies.", "s": "Standardizes study evaluation reporting, not live measures.", "o": "Nothing on monitoring.", "c": "No comparison."}, "EU AI Act and MDR": {"m": "Providers must run monitoring plans; deployers must monitor, report and suspend risky use.", "s": "No metrics or thresholds; template guidance due Sept 2027.", "o": "Device post-market surveillance runs now; AI Act high-risk duties apply from Dec 2027/Aug 2028.", "c": "Deployer data feeds provider monitoring; no comparison across sites."}, "UK MHRA surveillance and AI Airlock": {"m": "Binding device surveillance plans with trend and incident reporting; AI-specific methods tested in Airlock.", "s": "AI-specific metrics still being worked out.", "o": "Surveillance regulations in force since June 2025; Airlock tested real products, incl. generative AI.", "c": "No cross-site comparison required."}, "CMS rules on AI in Medicare coverage": {"m": "Defined oversight of prior-authorization AI vendors, with corrective action; payer coverage decisions only.", "s": "WISeR metrics defined: decision accuracy, timeliness, provider experience, quality-of-care effects.", "o": "CMS monitors its WISeR prior-authorization vendors and issued a corrective action; this is AI in coverage decisions, not clinical AI in health systems.", "c": "Several vendors overseen on common metrics; no published side-by-side results."}, "NIST AI RMF": {"m": "Calls for monitoring validity, bias and drift, plus incident response and decommissioning; voluntary.", "s": "Names what to measure, incl. generative AI risks in its Generative AI Profile; no fixed metrics or thresholds.", "o": "Voluntary framework; NIST runs nothing for health systems.", "c": "No cross-site comparison."}, "NICE Evidence Standards Framework": {"m": "Requires agreed post-deployment reporting plans: retraining, decline detection, recipients, timelines.", "s": "Specifies reporting content, incl. performance decline in specific groups; cadence agreed case by case.", "o": "Used in NICE evaluations and NHS commissioning; whether reporting happens is unverified.", "c": "No cross-site comparison."}, "OCR Section 1557 rule": {"m": "Ongoing duty to identify and mitigate discrimination risk, without a method.", "s": "No metrics or subgroup tests specified.", "o": "Binding duty, but no cadence or visible enforcement.", "c": "No cross-site comparison."}, "Health Canada ML device guidance": {"m": "Expects post-market plans covering degradation, data shift and changes in input sources.", "s": "Specifies subgroup and intersectional (SGBA Plus) performance analysis; manufacturer-facing.", "o": "License terms can require added testing and reporting; health-system monitoring not addressed.", "c": "No cross-site comparison."}, "US state health AI laws": {"m": "Mostly disclosure and human-review rules; CA SB 1120 requires periodic review.", "s": "Utah requires routine testing policies for some chatbots; no metrics.", "o": "No state requires ongoing performance monitoring of clinical AI.", "c": "No cross-site comparison."}, "ISO/IEC 42001": {"m": "Requires monitoring, internal audit, management review and corrective action for AI systems.", "s": "Model-level metrics left to each organization.", "o": "Surveillance audits check certified systems; health certifications so far are vendors, not hospitals.", "c": "No cross-site comparison."}, "FDA change control plan guidance": {"m": "Real-world monitoring plans required only 'where applicable'.", "s": "Change protocols set predefined performance acceptance criteria; specific to each manufacturer.", "o": "FDA authorizes change plans; live monitoring optional.", "c": "Local adaptation allowed, but no comparison required."}, "FDA AI device lifecycle guidance (draft)": {"m": "Draft proposes performance monitoring plans to detect drift, possibly as special controls.", "s": "Expects subgroup validation and monitoring content in labeling; not finalized.", "o": "FDA could check plans as special controls; still draft, nothing running yet.", "c": "No cross-site comparison."}, "FDA real-world performance work": {"m": "Consultations ask how to monitor; nothing adopted.", "s": "Proposals cover drift metrics, re-benchmarking against thresholds, sampled clinician review; not binding.", "o": "Nothing operating.", "c": "Asks about shared infrastructure and data sources; no comparison proposed."}, "HHS AI Strategy": {"m": "Commits to continuous monitoring of HHS's own AI, without a method.", "s": "No monitoring metrics published.", "o": "Applies continuous monitoring and inventory to HHS's own deployed AI under OMB policy; internal only.", "c": "External clinical-AI request for information is silent on monitoring."}, "WHO AI guidance": {"m": "Recommends post-release monitoring and third-party audits; principles only.", "s": "Sets no metrics.", "o": "No operating program.", "c": "No cross-site comparison."}, "Good Machine Learning Practice (IMDRF)": {"m": "Principle 10 says deployed models are monitored.", "s": "No metrics, cadence or owner.", "o": "Principles; nothing run.", "c": "No cross-site comparison."}, "ONC HTI-1 (as amended by HTI-5)": {"m": "Outside scope after HTI-5: risk management and monitoring requirements removed from 28 Dec 2026.", "s": "Criterion remains, but source attributes, incl. subgroup performance, are removed.", "o": "No monitoring requirement remains.", "c": "No cross-site comparison."}, "FDA clinical decision support guidance": {"m": "Narrows FDA oversight; no monitoring content.", "s": "No measures.", "o": "Leaves monitoring of more decision-support tools to deployers.", "c": "No comparison."}, "Executive Order 14365": {"m": "No monitoring content.", "s": "No measures.", "o": "No monitoring; pressures states against AI rules.", "c": "No comparison."}, "UCSF IMPACC": {"m": "A published Delphi method for choosing measures, with named owners, control-chart thresholds and escalation to an oversight committee to scale, refine or turn off; generative-AI focus. Raised from partly to full in December 2026; provisional until confirmed with UCSF and members.", "s": "Consensus measures for AI scribes (fairness, robustness, workflow, value, provider experience); shared only on request.", "o": "Clinician-edit monitoring run on 268,379 encounters with control charts, escalating to an oversight committee.", "c": "Single site; no cross-site comparison."}};
+const BLOCKS = [['m', 'Method'], ['s', 'Shared measures'], ['o', 'Monitoring'], ['c', 'Comparison']];
+const SCOPE = { 'US-HC': 'US healthcare', 'US-IND': 'US cross-industry', 'EU-HC': 'EU healthcare', 'BEYOND': 'International' };
+// Healthcare-specific items first (US, then EU, then international); cross-industry items last
+const SCOPE_RANK = { 'US-HC': 0, 'EU-HC': 1, 'BEYOND': 2, 'US-IND': 3 };
+const STEPS = [
+  { k: 'm', t: 'Method', p: 'Why, what to watch, how to respond' },
+  { k: 's', t: 'Shared measures', p: 'Same definitions at every site' },
+  { k: 'o', t: 'Monitoring', p: 'Run on live models, owners alerted', n: 'Generative AI: single sites so far. Agents: none yet.' },
+  { k: 'c', t: 'Comparison', p: 'Live results lined up across sites', n: 'Imaging only so far (ACR). CHAI and TRAIN have announced registries.' },
+  { k: null, t: 'Proven AI in practice', p: '' }
+];
+
+function glyphPath(v, pl) {
+  if (pl && v >= 3) return '<circle cx="8" cy="8" r="6.25" fill="var(--accent)" fill-opacity=".3" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="2 2"/>';
+  if (pl && v === 2) return '<circle cx="8" cy="8" r="6.25" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-dasharray="2 2"/><path d="M8 1.75 A6.25 6.25 0 0 1 8 14.25 Z" fill="var(--accent)" fill-opacity=".3"/>';
+  if (v >= 3) return '<circle cx="8" cy="8" r="7" fill="var(--accent)"/>';
+  if (v === 1) return '<circle cx="8" cy="8" r="6.25" fill="none" stroke="var(--muted)" stroke-width="1.2" stroke-opacity=".6"/><circle cx="8" cy="8" r="2" fill="var(--muted)"/>';
+  if (v === 2) return '<circle cx="8" cy="8" r="6.25" fill="none" stroke="var(--accent)" stroke-width="1.5"/><path d="M8 1.75 A6.25 6.25 0 0 1 8 14.25 Z" fill="var(--accent)"/>';
+  return '<circle cx="8" cy="8" r="6.25" fill="none" stroke="var(--line)" stroke-width="1.5"/>';
+}
+const glyph = (v, pl) => `<svg width="16" height="16" aria-hidden="true">${glyphPath(v, pl)}</svg>`;
+const isPl = (d, k) => d.st === 'planned' || (d.pl || []).includes(k);
+function mark(v, label, pl) {
+  const name = (v >= 3 ? 'Contributes' : v === 2 ? 'Partly' : v === 1 ? 'Named or announced only' : 'Not its focus') + (pl && v >= 2 ? ', planned' : '');
+  return `<span class="mk"><svg width="16" height="16" role="img" aria-label="${label}: ${name}"><title>${label}: ${name}</title>${glyphPath(v, pl)}</svg><span class="mlab">${label}</span></span>`;
+}
+function whyList(d) {
+  const w = WHY[d.n];
+  if (!w) return ' ';
+  const name = v => v >= 3 ? 'Contributes' : v === 2 ? 'Partly' : v === 1 ? 'Named or announced only' : 'Not its focus';
+  return '<ul class="why" aria-label="Why each score">' + BLOCKS.map(([k, l]) =>
+    `<li>${glyph(d[k], isPl(d, k))}<b>${l}<span>${name(d[k])}${isPl(d, k) && d[k] >= 2 ? ', planned' : ''}</span></b><span>${esc(w[k] || '')}</span></li>`).join('') + '</ul>';
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+
+const KINDS = [
+  ['Rule or accreditation', 'Must we monitor?', 'Says monitoring must happen, not how'],
+  ['Framework', 'How should we approach it?', 'Steps, roles and signals to watch'],
+  ['Standard', 'What exactly do we measure?', 'Definitions calculated the same way everywhere'],
+  ['Program', 'Who is doing it?', 'A health system running monitoring on its own AI'],
+  ['Network or registry', 'How do we compare?', 'Sites pooling results on the same measures']
+];
+function renderKinds() {
+  const head = '<thead><tr><th scope="col">Kind</th>' + BLOCKS.map(b => `<th scope="col">${b[1]}</th>`).join('') + '</tr></thead>';
+  const body = KINDS.map(([k, q, sub]) => {
+    const items = SCORED.filter(d => d.tier.startsWith(k));
+    const cells = BLOCKS.map(([b]) => {
+      const full = items.filter(d => d[b] >= 3), part = items.filter(d => d[b] === 2);
+      if (!full.length && !part.length) return '<td class="none"><b>None</b></td>';
+      const names = full.concat(part).map(d => esc(SHORT[d.n] || d.n));
+      const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '');
+      const counts = [full.length ? `● ${full.length}` : '', part.length ? `◐ ${part.length}` : ''].filter(Boolean).join(' · ');
+      return `<td><b>${counts}</b><span>${shown}</span></td>`;
+    }).join('');
+    return `<tr><th scope="row">${k} (${items.length})<span>${q} ${sub}.</span></th>${cells}</tr>`;
+  }).join('') + `<tr class="vendor"><th scope="row">Monitoring software<span>Vendor tools programs use to run the measures. Reviewed separately, not scored here.</span></th><td colspan="4"><span>Not scored: 28 vendor tools reviewed separately; one compares live performance across sites, in a UK pilot.</span></td></tr>`;
+  document.getElementById('kgrid').innerHTML = head + '<tbody>' + body + '</tbody>';
+  const st = SCORED.filter(d => d.tier.startsWith('Standard'));
+  const stFull = st.filter(d => d.s >= 3).length, stPart = st.filter(d => d.s === 2).length;
+  document.getElementById('kinsight').textContent = `Standards are the thinnest row: ${st.length} of ${SCORED.length}. None runs its measures at more than one site, and ${stPart} publishes its calculations. Today's shared measures come from a registry and a research network instead, and only networks and registries compare across sites.`;
+}
+function renderChain() {
+  document.getElementById('chain').innerHTML = STEPS.map((s, i) => {
+    if (!s.k) return `<div class="step goal"><span class="k">05</span><span class="tag">What it unlocks</span><h3>${s.t}</h3><ul class="out"><li>Vigilance on AI in production</li><li>Research across institutions</li><li>Benchmarking against peers</li><li>Value health systems can show</li></ul></div>`;
+    const full = SCORED.filter(d => d[s.k] >= 3).length, part = SCORED.filter(d => d[s.k] === 2).length;
+    const gap = s.k === 'c' || s.k === 's';
+    return `<div class="step${gap ? ' gap' : ''}"><span class="k">0${i + 1}</span><h3>${s.t}</h3><p>${s.p}</p><p class="note">${s.n || ''}</p><span class="big">${full + part}</span><span class="split">${full} fully · ${part} partly</span></div>`;
+  }).join('');
+}
+
+function renderLayers() {
+  const head = '<thead><tr><th scope="col">Layer</th>' + BLOCKS.map(b => `<th scope="col">${b[1]}</th>`).join('') + '</tr></thead>';
+  const body = LAYERS.map(([k, t, sub]) => {
+    const items = SCORED.filter(d => LAYER[d.n] === k);
+    const cells = BLOCKS.map(([b]) => {
+      const full = items.filter(d => d[b] >= 3), part = items.filter(d => d[b] === 2);
+      if (!full.length && !part.length) return '<td class="none"><b>None</b><span>No framework at this layer</span></td>';
+      const names = full.concat(part).map(d => esc(SHORT[d.n] || d.n));
+      const shown = names.slice(0, 3).join(', ') + (names.length > 3 ? ` +${names.length - 3}` : '');
+      const counts = [full.length ? `● ${full.length}` : '', part.length ? `◐ ${part.length}` : ''].filter(Boolean).join(' · ');
+      return `<td><b>${counts}</b><span>${shown}</span></td>`;
+    }).join('');
+    return `<tr><th scope="row">${t}<span>${sub} (${items.length})</span></th>${cells}</tr>`;
+  }).join('') + `<tr><th scope="row">Interoperability<span>HL7 FHIR, CDS Hooks, Provenance; NLM vocabularies; OMOP</span></th>
+    <td><span>Not its role</span></td><td><span>Data standards for inputs, not monitoring measures</span></td>
+    <td class="none"><b>No standard</b><span>No common format for monitoring data; ACR’s registry uses its own, for imaging</span></td>
+    <td class="none"><b>None</b><span>Nothing shared to compare on</span></td></tr>`;
+  document.getElementById('lgrid').innerHTML = head + '<tbody>' + body + '</tbody>';
+}
+
+let current = 'all', ctype = 'all';
+function renderTypes() {
+  document.getElementById('types').innerHTML = TYPES.map(([k, l]) => `<button type="button" data-t="${k}" aria-pressed="${k === ctype}">${l}</button>`).join('');
+}
+function renderTabs() {
+  const all = [['all', 'All']].concat(SEG);
+  document.getElementById('tabs').innerHTML = all.map(([k, l]) => {
+    const n = k === 'all' ? SCORED.length : SCORED.filter(d => d.seg === k).length;
+    return `<button type="button" data-k="${k}" aria-pressed="${k === current}">${l}<span class="n">${n}</span></button>`;
+  }).join('');
+}
+
+function rowHtml(d, id) {
+  const ours = d === OURS;
+  return `<div class="row${ours ? ' ours' : ''}" tabindex="0" role="button" aria-expanded="false" aria-controls="${id}">
+        <span class="nm">${esc(d.n)}<span class="meta"><span class="ty">${esc(d.tier)}</span> · ${ours ? '<b>Ours</b> · not counted in the totals · method: VAMOS framework, open to members · shared measures: to be agreed by members · monitoring software: VigilAI is building one · scored by VigilAI, open to independent rescoring · ' : ''}${d.ai ? 'Covers ' + d.ai.join(', ') + ' AI · ' : ''}${SCOPE[d.scope]} · ${LAYERS.find(l => l[0] === LAYER[d.n])[1].toLowerCase()}${d.bind !== 'Voluntary' ? ' · ' + d.bind.toLowerCase() : ''}</span></span>
+        ${BLOCKS.map(b => mark(d[b[0]], b[1], isPl(d, b[0]))).join('')}
+        <span class="stw"><span class="st ${d.st}">${d.st}</span>${d.sq ? `<span class="sq">${esc(d.sq)}</span>` : ''}</span>
+        <div class="detail" id="${id}" hidden>${esc(d.note)}${whyList(d)}<a href="${esc(d.u)}" target="_blank" rel="noopener">Main source</a></div>
+      </div>`;
+}
+
+function renderLedger() {
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const head = `<div class="head" aria-hidden="true"><span>Name</span>${BLOCKS.map(b => `<span>${b[1]}</span>`).join('')}<span>Status</span></div>`;
+  let html = head, shown = 0;
+  for (const [k, label] of SEG) {
+    if (current !== 'all' && current !== k) continue;
+    const items = SCORED.filter(d => d.seg === k && (!q || d.n.toLowerCase().includes(q)) && (ctype === 'all' || (d.ai || []).includes(ctype)))
+      .sort((a, b) => SCOPE_RANK[a.scope] - SCOPE_RANK[b.scope] || (b.m + b.s + b.o + b.c) - (a.m + a.s + a.o + a.c) || a.n.localeCompare(b.n));
+    if (!items.length) continue;
+    html += `<div class="seghead">${label}</div>`;
+    let broad = false;
+    for (const d of items) {
+      if (d.scope === 'US-IND' && !broad) {
+        broad = true;
+        html += `<div class="subhead">Broader: not specific to healthcare</div>`;
+      }
+      shown++;
+      html += rowHtml(d, d === OURS ? 'dours' : 'd' + DATA.indexOf(d));
+    }
+  }
+  if (!shown) html += ctype === 'agentic' && !q ? `<p class="empty">We did not find a framework that yet sets out how to monitor agentic AI after go-live. Pre-market work on agents, such as ARPA-H’s ADVOCATE program, focuses on authorization.</p>` : `<p class="empty">Nothing matches yet. Try clearing the search or choosing another group or AI type.</p>`;
+  if (ctype !== 'all' && shown) html += `<p class="empty">Showing initiatives that explicitly address ${ctype} AI. General frameworks apply to every type and appear under All AI types.</p>`;
+  document.getElementById('ledger').innerHTML = html;
+}
+
+function toggle(row) {
+  const det = row.querySelector('.detail');
+  det.hidden = !det.hidden;
+  row.setAttribute('aria-expanded', String(!det.hidden));
+}
+
+document.getElementById('tabs').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  current = b.dataset.k; renderTabs(); renderLedger();
+});
+document.getElementById('types').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  ctype = b.dataset.t; renderTypes(); renderLedger();
+});
+document.getElementById('q').addEventListener('input', renderLedger);
+function renderContext() {
+  document.getElementById('ctx').innerHTML = CONTEXT.map(d => `<li><b>${esc(d.n)}</b> <span class="ty">${esc(d.tier)}.</span> <span>${esc(d.note)}</span> <a href="${esc(d.u)}" target="_blank" rel="noopener">Source</a></li>`).join('');
+}
+document.getElementById('ledger').addEventListener('click', e => {
+  if (e.target.closest('a')) return;
+  const r = e.target.closest('.row'); if (r) toggle(r);
+});
+document.getElementById('ledger').addEventListener('keydown', e => {
+  const r = e.target.closest('.row');
+  if (r && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); toggle(r); }
+});
+renderChain(); renderKinds(); renderLayers(); renderTabs(); renderTypes(); renderLedger(); renderContext();
+</script>
